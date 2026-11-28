@@ -1,0 +1,21 @@
+default: &default
+  adapter: postgresql
+  encoding: UTF8
+  host: localhost
+  username: sinatra_admin
+  password: password
+  timeout: 5000
+  reaping_frequency: 30
+  pool: 5
+
+development:
+  <<: *default
+  database: sinatra_seq_dev
+
+test:
+  <<: *default
+  database: sinatra_seq_test
+
+production:
+  <<: *default
+  database: sinatra_seq_prod
